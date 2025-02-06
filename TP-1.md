@@ -9,20 +9,22 @@ Date de réalisation : 06/02/2025
 
 Pouvez-vous expliquer avec vos mots ce qui s'est passé suite à l'exécution de cette commande? 
 
+**Le Shell m'a répondu qu'il ne trouvait pas l'image 'hello-world' au niveau local et a 'installé' la dernière version de l'image 'hello-world' localement. L'image 'hello-world' existe pour tester que l'on ai bien installé et configuré docker apparemment.**
+
 ### 1.2.  Observer un container
 
 
 Retrouvez les informations suivantes sur le container lancé précédemment : 
-1. Quel est son identifiant ? 
-2. Quel est son nom ? 
-3. Quel est son état ? 
-4. Quel est le nom de son image?  Avez-vous vu au point 1.1. d''où cette image provenait?  
-5. Quelle commande le container a-t-il exécuté? 
-6. Si vous avez installer Docker Desktop, pouvez-vous retrouver ces mêmes informations dans l'interface graphique? 
+1. Quel est son identifiant ? cf937672c45f
+2. Quel est son nom ? hello-world
+3. Quel est son état ? Exited (0) il y a 5 minutes
+4. Quel est le nom de son image?  Avez-vous vu au point 1.1. d''où cette image provenait?  focused_meninsky et elle vient de Docker Hub
+5. Quelle commande le container a-t-il exécuté? /hello
+6. Si vous avez installer Docker Desktop, pouvez-vous retrouver ces mêmes informations dans l'interface graphique? Oui.
 
 ### 1.3. Les images 
 
-1. Quelles informations voyez-vous?  Quel est le lien avec ce que vous avez observé auparavant? 
+1. Quelles informations voyez-vous?  Quel est le lien avec ce que vous avez observé auparavant? Le nom du repository est le nom de l'image, il y a la version installée, ici c'est 'latest' donc la dernière. On peut également observer l'identifiant de l'image, quand l'image a été créée et sa taille '20.4kB'
 2. Comparez l'output de cette commande avec la vue correspondante de l'interface graphique.  
 3. Essayez de trouver la commande qui vous permettra de supprimer cette image.  C'est une bonne idée de ne pas conserver les images non utilisées sur votre système de fichiers : même avec la mutualisation de couches, elles prennent de l'espace sur le disque! 
 
