@@ -80,6 +80,14 @@ Aucun port n'est ouvert
 
 - Qu'avez-vous observé au niveau des "ports" ?  Expliquez et illustrez votre réponse avec des screenshots. 
 
+Nginx est a l'écoute sur le port 80, soit http.
+
+![image](https://github.com/user-attachments/assets/90e37a41-21ac-4669-9284-b8999936443c)
+
+Après avoir tapé la seconde commande, il y a eu l'apparition d'une ip : 
+
+![image](https://github.com/user-attachments/assets/be68098f-b558-4754-942a-027f05c3fb1e)
+
 
 ## 3. Construire des images
 
