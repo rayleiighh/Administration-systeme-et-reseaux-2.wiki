@@ -1,7 +1,7 @@
 # TP2 : Suite de la découverte de Docker
 
-Noms des auteurs :  ....................................
-Date de réalisation : ....................................
+Noms des auteurs :  Ben Lhaj Rayane, El Mazani Mohamed Mokhtar
+Date de réalisation : 13/02/2025
 
 ## 1. Les volumes Docker
 
