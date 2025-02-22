@@ -43,7 +43,7 @@ Indiquez si cette étape est mise en place, et documentez vos commandes.
     ``
     `ssh-keygen`
 2. Ajout de la clé publique sur le VPS
-    `ssh-copy-id -p <ssh port> adminuser@IP_VPS`
+    `ssh-copy-id -p <ssh port> adminuser@IP_VPS` ou bien `ssh -i C:\Users\Username\.ssh/KeyFileName user@IP_ADDRESS`
 3. Désactivation de l’authentification par mot de passe
     Aller dur le fichier de config avec la commande : `sudo nano /etc/ssh/sshd_config`
     Modification de 
