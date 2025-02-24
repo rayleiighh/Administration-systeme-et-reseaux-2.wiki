@@ -56,4 +56,6 @@ Indiquez si cette étape est mise en place, et documentez vos commandes.
 
 ## 3.  Prise en main du VPS
 
-Indiquez sur quel VPS un site web a été déployé. 
+* Installer nginx -> `docker pull nginx`
+* Déployer le site -> `docker run -p 80:80 --name MonSite nginx`
+* Se connecter avec l'ip sur un navigateur Indiquez sur quel VPS un site web a été déployé -> `http://54.36.xxx.xxx/`
