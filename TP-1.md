@@ -93,8 +93,49 @@ Après avoir tapé la seconde commande, il y a eu l'apparition d'une ip :
 
 ### 3.1. Figer un container 
 
+Pour figer un container, il faut utiliser la commande suivante :`docker container commit <nom-du-container> <nom-image>`
 
 ### 3.2. Créer une image sur base d'un Dockerfile
+
+1. Créer un dossier avec la commande suivante :`mkdir mon-nginx-dockerfile`
+
+
+2. À l'intérieur de ce dossier, créer le fichier `Dockerfile` avec la commande :`bash nano Dockerfile`
+
+3. Ajouter le contenu suivant dans le fichier `Dockerfile` :
+
+   ```dockerfile
+   # Utilise l’image officielle nginx comme base
+   FROM nginx:latest
+
+   # Mise à jour des paquets
+   RUN apt update
+   RUN apt install -y nano net-tools
+
+   # Copie de la page personnalisée dans le container
+   COPY index.html /usr/share/nginx/html/index.html
+   ```
+
+4. Toujours dans le même dossier, créer le fichier `index.html` avec :`touch index.html`
+
+   Ou bien directement avec : `nano index.html`
+
+   Ensuite, ajouter le contenu *HTML* suivant dans le fichier :
+
+   ```html
+   <!DOCTYPE html>
+   <html lang="fr">
+   <head>
+       <meta charset="UTF-8">
+       <title>Page personnalisée avec Dockerfile</title>
+   </head>
+   <body>
+       <h1>Mon serveur web généré avec un Dockerfile</h1>
+   </body>
+   </html>
+   ```
+
+5. Tout en restant dans le même répertoire que le `Dockerfile`, exécuter la commande suivante pour construire l'image : `docker build -t mon-nginx-dockerfile .`
 
 
 ## Exercices récapitulatifs
