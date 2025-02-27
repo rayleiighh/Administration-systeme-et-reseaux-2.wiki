@@ -1,8 +1,8 @@
 # # TP4 : Mise en place et sécurisation du DNS public
 
 
-Noms des auteurs :  ....................................
-Date de réalisation : ....................................
+Noms des auteurs :  Rayane, Mohamed, Khassan
+Date de réalisation : 27/02/25
 
 # 1. Installation et configuration de Bind en tant que serveur autoritaire sur un VPS
 
