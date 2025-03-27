@@ -1,5 +1,8 @@
-RR : www.m1-7.ephec-ti.be, blog.m1-7.ephec-ti.be
-IP : 54.36.182.211 
+# Voici nos Resource Records (RR) pour le TP4 :
+
+`m1-7       IN NS    ns.m1-7.ephec-ti.be.`
+
+`ns.m1-7    IN A     54.36.182.211`
 
 # TP4 : Mise en place et sécurisation du DNS public
 
