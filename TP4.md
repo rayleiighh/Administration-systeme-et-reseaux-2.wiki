@@ -1,3 +1,6 @@
+RR : www.m1-7.ephec-ti.be, blog.m1-7.ephec-ti.be
+IP : 54.36.182.211 
+
 # TP4 : Mise en place et sécurisation du DNS public
 
 **Auteurs :** Rayane, Mohamed, Khassan  
@@ -156,8 +159,6 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: mypass
 ```
-
-**Validation :**
-Nous avons testé l'accès à la page `products.php` qui affiche bien les produits.
+**COMMENTAIRE** : L'erreur sur dnssec (site) est normale car nous n'avons pas accès a la zone parent 
 
 
