@@ -152,6 +152,19 @@ MOVE_SPAM_TO_JUNK=1
   - Mail valide : pas de spam
   - Mail avec contenu GTUBE : marqué `X-Spam-Flag: YES` + score > 999
 
+### Bonus
+
+#### Chiffrement de bout en bout (OpenPGP)
+
+Thunderbird a été configuré avec une clé OpenPGP associée à `user1@m1-7.ephec-ti.be`.
+
+- Clé ID : `0x2D811B2EF30C5642`
+- Expiration : 09/04/2028
+- Chiffrement et signature disponibles dans Thunderbird
+
+![image](https://github.com/user-attachments/assets/6ca99090-663d-49d6-a2ca-1285df7ed022)
+
+
 # 3. Serveur mail secondaire (bonus)
 
 Non réalisé pour ce TP.
