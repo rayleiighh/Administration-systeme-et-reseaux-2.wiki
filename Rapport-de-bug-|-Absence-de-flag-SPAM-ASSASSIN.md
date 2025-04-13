@@ -110,7 +110,7 @@ SA_KILL=10.0
 **Comment reproduire :**
 1. On active SpamAssassin dans `mailserver.env`
 2. On redémarre le container mailserver
-3. On s’envoie un mail avec le contenu GTUBE
+3. On s’envoie un mail avec le contenu GTUBE (le contenu GTUBE utilisé était copié depuis la doc officielle SpamAssassin)
 4. On vérifie les en-têtes dans Thunderbird ou dans les logs
 
 **Début d'analyse :**
@@ -133,7 +133,7 @@ SA_KILL=10.0
 ## Symptôme 2 : Vérif des logs
 - **Commande :** `tail -f /var/log/mail.log`
 - **Résultat :** Aucune trace de passage dans SpamAssassin
-- **Conclusion :** Peut-être que le filtre Amavis n’est même pas utilisé
+- **Conclusion :** Peut-être que le filtre Amavis (qui relaie les mails à SpamAssassin avant qu’ils soient délivrés) n’est même pas utilisé
 - 
 ## Symptôme 3 : On check la config
 Fichier `mailserver.env` :
