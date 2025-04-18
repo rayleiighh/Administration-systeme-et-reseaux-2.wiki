@@ -1,4 +1,4 @@
-# Analyse de sécurité - Groupe Mohamed Khasan & Rayane
+# Analyse de sécurité - 2TM1-7 
 
 ## 0. Schéma réseau
 
@@ -8,7 +8,7 @@
 
 ### Biens physiques
 
-- VPS hébergé chez OVH (accès distant uniquement, infrastructure mutualisée)
+- VPS hébergé chez OVH 
 
 ### Biens logiques
 
@@ -31,9 +31,9 @@
 ### 2.1. VPS (hébergé chez OVH)
 
 - Panne matérielle (disque, RAM, etc.)
-- Incident physique (ex : incendie, comme celui de Strasbourg en 2021)
+- Incident physique (ex : incendie)
 - Accès root non sécurisé
-- Accès physique au datacenter (théoriquement protégé par OVH)
+- Accès physique au datacenter (NORMALEMENT protégé par OVH)
 - Configuration SSH faible
 
 ### 2.2. Base de données
