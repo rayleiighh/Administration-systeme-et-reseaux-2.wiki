@@ -135,4 +135,44 @@
 | Manque de supervision  | Élevée      | Moyen  | Élevé  | Ajout prévu de Netdata ou fail2ban nginx |
 
 ---
+## 4. Les Contre-mesures déployées : 
+- Le proxy inverse **NGINX** configuré pour l’ensemble des services web et de messagerie.
+- Le **chiffrement des communications** : certificats **TLS** générés via `Let’s Encrypt` pour le HTTP(S) et activation de **StartTLS** dans `Postfix`.
+- L'**authentification** et **intégrité du courrier** : mise en place et validation de **DKIM**, **SPF** et **DMARC** à l’aide de mail-tester et `MXToolbox`.
+- Le **filtrage antispam** : **SpamAssassin** activé et testé avec un message GTUBE (voir TP7).
+- La **protection contre les intrusions** : installation de `Fail2ban` sur le VPS, avec règles personnalisées pour les services **SSH** et **SMTP**.
+- La **politique de mots de passe** : exigences de complexité renforcées et expiration forcée dès la création.
+- Le **renforcement SSH** : port d’écoute modifié et authentification exclusivement par **clés publiques**.
+
+## 5. Risques résiduels et plan de gestion d’incident
+### 5.1 Objectifs de restauration
+- **RPO (Recovery Point Objective)** : 24 heures — une sauvegarde quotidienne est jugée suffisante.
+- **RTO (Recovery Time Objective)** : 48 heures — les services ne sont pas critiques en temps réel, mais doivent être remis en ligne avant la démonstration.
+
+### 5.2 Détection des incidents
+- La **journalisation** : tous les logs centralisés dans /var/log, accessibles via SSH.
+- La **surveillance avancée** : possibilité d’activer auditd ou d’intégrer un outil de monitoring comme Netdata pour une détection en temps réel.
+
+### 5.3 Réaction en cas d’incident
+- L'**isolation** : arrêt immédiat du service affecté.
+- L'**analyse post-mortem** : examen des logs système, des captures réseau (pcap) et des journaux de conteneurs.
+- La **reconstruction** : redéploiement du service à partir du fichier Docker Compose.
+
+### 5.4 Processus de récupération
+- Les **sauvegardes** : export régulier des volumes Docker (archives tar.gz stockées localement sur le VPS).
+- Le **redéploiement rapide** : capacité à restaurer l’intégralité de l’environnement en moins de 30 minutes.
+
+## 6. Amélioration continue
+- Les **mises à jour régulières** : pull mensuel des images Docker et scan de vulnérabilités.
+- L'**evolution du proxy inverse** : intégration future d’un reverse proxy enrichi (contrôle de chemin, authentification avancée, etc.).
+- Le **CI/CD sécurisé** : automatisation des rebuilds via GitHub Actions pour garantir l’intégrité des images.
+- La **supervision centralisée** : déploiement envisagé de Netdata ou Prometheus avec AlertManager pour une surveillance unifiée.
+
+Note sur l’utilisation de l’IA
+Pour la rédaction et la structuration des risques, nous avons sollicité ChatGPT ; toutefois, toutes les données techniques et les choix d’architecture sont issus de notre propre infrastructure.
+
+
+
+
+
 
