@@ -1,6 +1,7 @@
 # Analyse de sécurité - 2TM1-7 
 
 ## 0. Schéma réseau
+![image](https://github.com/user-attachments/assets/b27fed2c-5923-4557-ae36-f3be82fc1e3d)
 
 ---
 
