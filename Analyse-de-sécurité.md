@@ -1,5 +1,7 @@
 # Analyse de sécurité - 2TM1-7 
 
+Note après la correction de Madame Van den Schrieck : L'IA n'a plus été utilisée du tout après la correction de madame Van den Schrieck, par peur quelle travail nous soit de nouveau refusé. Nous avons corrigé le contenu mentionné par celle-ci sur tlca dans notre analyse par rapport au cours.
+
 ## 0. Schéma réseau
 ![image](https://github.com/user-attachments/assets/9ce0c2df-39dc-4723-a0ad-9981409284c2)
 
@@ -156,9 +158,8 @@ La **redeploiement** : réutilisation des fichiers `docker-compose.yml` et `.en
 - La **supervision centralisée** : déploiement envisagé de Netdata ou Prometheus avec AlertManager pour une surveillance unifiée.
 
 Note sur l’utilisation de l’IA
-Pour la rédaction et la structuration des risques, nous avons sollicité ChatGPT ; toutefois, toutes les données techniques et les choix d’architecture sont issus de notre propre infrastructure.
+Pour la rédaction et la structuration des risques, nous avions sollicité ChatGPT ; toutefois, suite a la correction de madame Van Den Schrieck, nous avons décidé de ne plus l'utilisé.
 
-CORRECTION après 
 
 
 
