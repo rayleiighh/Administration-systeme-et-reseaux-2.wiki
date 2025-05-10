@@ -134,7 +134,7 @@ Le reverse proxy NGINX contrôle l’accès aux différents services, y compris 
 
 ### 5.2 Détection des incidents
 - La **journalisation centralisée** : tous les logs des services (nginx, postfix, dovecot, docker) sont accessibles par SSH dans /var/log ou dans les conteneurs. Ca permet un suivi précis des activités et des tentatives d’accès.
-- La **surveillance avancée** : possibilité d’activer `auditd` ou d’intégrer un outil de monitoring comme `Netdata` pour une détection en temps réel.
+- La **surveillance avancée** : possibilité d’activer `auditd` ou d’intégrer un outil de monitoring comme `Netdata` pour une détection en temps réel. `Auditd` n’est pas forcément utile sur tous les services (ex. DNS ou PHP) par contre.
 
 **Auditd** : outil qui permet de surveiller les appels système et les modifications critiques (ex : accès aux fichiers sensibles, exécution de commandes suspectes). Nous avons étudié sa documentation, mais ne l'avons pas encore déployé par manque de temps. Nous espérons avoir le temps de pouvoir nous y plonger.
 
