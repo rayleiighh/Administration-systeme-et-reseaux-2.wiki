@@ -1,6 +1,6 @@
 # Analyse de sécurité - 2TM1-7 
 
-Note après la correction de Madame Van den Schrieck : L'IA n'a plus été utilisée du tout après la correction de madame Van den Schrieck, par peur quelle travail nous soit de nouveau refusé. Nous avons corrigé le contenu mentionné par celle-ci sur tlca dans notre analyse par rapport au cours.
+Note après la correction de Madame Van den Schrieck : L'IA n'a plus été utilisée du tout pour l'entièreté du texte après la correction mais simplement pour quelques parties (Point 4 et 5) pour la mise en forme et la documentation a propos de certains principes. Nous avons corrigé le contenu mentionné par celle-ci sur tlca dans notre analyse par rapport au cours.
 
 ## 0. Schéma réseau
 ![image](https://github.com/user-attachments/assets/9ce0c2df-39dc-4723-a0ad-9981409284c2)
@@ -33,11 +33,11 @@ Note après la correction de Madame Van den Schrieck : L'IA n'a plus été utili
 
 ### 2.1. VPS (hébergé chez OVH)
 
-Le VPS est le "socle" de tous les services. Il possède la sécurité physique d’OVH, mais est vulnérable à plusieurs niveaux. Par exemple, une mauvaise configuration de SSH peut permettre un accès root si les clés publiques ne sont pas bien déployées. En plus, le manque de redondance de type matérielle expose les services à des coupures trop longues en cas de panne de disque ou de RAM. Il n'y a pas de réplication actuellement mise en place.
+Le VPS est le "socle" de tous les services. Il possède la sécurité physique d’OVH, mais est vulnérable à beaucoup de niveaux. Par exemple, une mauvaise configuration de SSH peut permettre un accès root si les clés publiques ne sont pas bien déployées. En plus, le manque de redondance de type matérielle expose les services à des coupures trop longues en cas de panne de disque ou de RAM. Il n'y a pas de réplication actuellement mise en place.
 
 ### 2.2. Base de données
 
-La base de données `MariaDB` fonctionne dans un conteneur Docker isolé, mais il reste quelques mauvaises pratiques. Notamment, le compte `root` est encore utilisé par défaut, ce qui augmente le risque d’escalade en cas de hack ou connexion non-autorisée. Le port 3306 n’est pas exposé vers l’extérieur, mais une mauvaise manipulation du fichier `docker-compose.yml` pourrait le rendre public par erreur donc il faut faire attention en manipulant le `docker-compose.yml`. Pour finir, les identifiants sont stockés dans un fichier `.env` non versionné, mais il n'est pas chiffré, il n'y a donc que les permissions UNIX qui empêchent son accès.
+La base de données `MariaDB` fonctionne dans un conteneur Docker isolé, mais il reste quelques mauvaises pratiques. Par exemple, le compte `root` est encore utilisé par défaut, donc ça augmente le risque d’escalade en cas de hack ou connexion pas autorisée. Le port 3306 n’est pas exposé vers l’extérieur, mais une mauvaise manipulation du fichier `docker-compose.yml` pourrait le rendre public par erreur donc il faut faire attention en manipulant le `docker-compose.yml`. Pour finir, les identifiants sont stockés dans un fichier `.env` non versionné, mais il n'est pas chiffré, il n'y a donc que les permissions UNIX qui empêchent son accès.
 
 ### 2.3. Mailbox
 
@@ -105,7 +105,7 @@ Le reverse proxy NGINX contrôle l’accès aux différents services, y compris 
 | --------------------- | ----------- | ------ | ------ | ------------------------------------------- |
 | AXFR sans restriction | Moyenne     | Moyen  | Moyen  | Autorisé uniquement depuis localhost        |
 | DNSSEC absent         | Élevée      | Moyen  | Élevé  | les réponses DNS sont surveillées via dig + dnssec pour éviter les incohérences |
-| Tunneling DNS         | Faible      | Moyen  | Faible | Aucun accès sortant direct autorisé depuis le conteneur DNS + l'usage de ufw sur le VPS bloque le trafic DNS en sortie non initié |
+| Tunneling DNS         | Faible      | Moyen  | Faible | Aucun accès sortant direct autorisé depuis le conteneur DNS + l'usage de ufw sur le VPS bloque le trafic DNS en sortie |
 | Spoofing DNS          | Moyenne     | Moyen  | Moyen  | BIND à jour + config minimaliste contrôlée  |
 
 ### 3.6 Web
