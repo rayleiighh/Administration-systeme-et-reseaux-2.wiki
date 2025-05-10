@@ -157,8 +157,6 @@ La **redeploiement** : réutilisation des fichiers `docker-compose.yml` et `.en
 - Le **CI/CD sécurisé** : automatisation des rebuilds via GitHub Actions pour garantir l’intégrité des images.
 - La **supervision centralisée** : déploiement envisagé de Netdata ou Prometheus avec AlertManager pour une surveillance unifiée.
 
-Note sur l’utilisation de l’IA
-Pour la rédaction et la structuration des risques, nous avions sollicité ChatGPT ; toutefois, suite a la correction de madame Van Den Schrieck, nous avons décidé de ne plus l'utilisé.
 
 
 
