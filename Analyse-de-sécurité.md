@@ -1,5 +1,11 @@
 # Analyse de sécurité - 2TM1-7 
 
+Charge de travail : 
+
+**Correction du schéma** :  El Mazani Mohamed Mokhtar 
+
+**Correction de l'analyse** : Ben Lhaj Rayane et Aktamirov Khasan
+
 Note après la correction de Madame Van den Schrieck : L'IA n'a plus été utilisée du tout pour l'entièreté du texte après la correction mais simplement pour quelques parties (Point 4 et 5) pour la mise en forme et la documentation a propos de certains principes. Nous avons corrigé le contenu mentionné par celle-ci sur tlca dans notre analyse par rapport au cours.
 
 ## 0. Schéma réseau
