@@ -9,7 +9,7 @@ Charge de travail :
 Note après la correction de Madame Van den Schrieck : L'IA n'a plus été utilisée du tout pour l'entièreté du texte après la correction mais simplement pour quelques parties (Point 4 et 5) pour la mise en forme et la documentation a propos de certains principes. Nous avons corrigé le contenu mentionné par celle-ci sur tlca dans notre analyse par rapport au cours.
 
 ## 0. Schéma réseau
-![image](https://github.com/user-attachments/assets/9ce0c2df-39dc-4723-a0ad-9981409284c2)
+![image](https://github.com/user-attachments/assets/47e978ff-7866-465c-b00f-a0935ab39732)
 
 ---
 
