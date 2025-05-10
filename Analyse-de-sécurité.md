@@ -31,46 +31,27 @@
 
 ### 2.1. VPS (hébergé chez OVH)
 
-- Panne matérielle (disque, RAM, etc.)
-- Incident physique (ex : incendie)
-- Accès root non sécurisé
-- Accès physique au datacenter (NORMALEMENT protégé par OVH)
-- Configuration SSH faible
+Le VPS est le "socle" de tous les services. Il possède la sécurité physique d’OVH, mais est vulnérable à plusieurs niveaux. Par exemple, une mauvaise configuration de SSH peut permettre un accès root si les clés publiques ne sont pas bien déployées. En plus, le manque de redondance de type matérielle expose les services à des coupures trop longues en cas de panne de disque ou de RAM. Il n'y a pas de réplication actuellement mise en place.
 
 ### 2.2. Base de données
 
-- Port exposé accidentellement via Docker
-- Pas d'authentification forte (utilisation de `root` par défaut)
-- Variables sensibles stockées en clair dans le `docker-compose` ou `.env`
-- Volumes persistants non chiffrés
+La base de données `MariaDB` fonctionne dans un conteneur Docker isolé, mais il reste quelques mauvaises pratiques. Notamment, le compte `root` est encore utilisé par défaut, ce qui augmente le risque d’escalade en cas de hack ou connexion non-autorisée. Le port 3306 n’est pas exposé vers l’extérieur, mais une mauvaise manipulation du fichier `docker-compose.yml` pourrait le rendre public par erreur donc il faut faire attention en manipulant le `docker-compose.yml`. Pour finir, les identifiants sont stockés dans un fichier `.env` non versionné, mais il n'est pas chiffré, il n'y a donc que les permissions UNIX qui empêchent son accès.
 
 ### 2.3. Mailbox
 
-- Vol de mails si volumes accessibles
-- Boîtes non protégées par des mots de passe forts
-- Aucune MFA sur les comptes utilisateurs
-- Risque de spam ou de phishing reçu par les utilisateurs
+Les boîtes mail (user1@, user2@) sont hébergées au niveau local et sont accessibles via IMAP/SMTP. Même si STARTTLS est activé, les comptes sont protégés uniquement par mot de passe, sans second facteur d'authentification. Si un mot de passe faible fuit, un attaquant pourrait consulter l’intégralité des messages. Il n'y a pas non plus de filtrage d’adresse IP côté Dovecot, ce qui autorise des connexions depuis n’importe où.
 
 ### 2.4. Service Mail (docker-mailserver)
 
-- Mauvais alignement DNS (SPF, DKIM, DMARC)
-- TLS mal configuré (pas de STARTTLS ou certificat autosigné rejeté)
-- Absence de filtre antispam (SpamAssassin mal configuré)
-- Serveur potentiellement open relay (avant validation stricte)
+L’intégration depuis `docker-mailserver` facilite la configuration, mais a besoin d'une attention particulière. Des erreurs dans le fichier `mailserver.env` pourraient désactiver des protections critiques (ex : STARTTLS). Le serveur est configuré pour refuser la connexion sans authentification, mais des tests sont encore nécessaires pour valider qu’il n’est pas vu comme “open relay” depuis l’extérieur. En plus, la configuration DNS (SPF, DKIM, DMARC) est sensible ,une erreur dans les enregistrements peut faire en sorte qu'aucun des e-mail ne soit envoyé.
 
-### 2.5. DNS interne
+### 2.5. DNS 
 
-- Zone transférable sans restriction (AXFR ouvert)
-- DNSSEC non activé (pas de validation des signatures)
-- Possibilité de tunneling DNS
-- Risque de spoofing/cache poisoning
+Un serveur `BIND` est utilisé pour gérer les résolutions d'adresses. Or, si le transfert de zone (AXFR) n’est pas en mode restreint, un attaquant pourrait obtenir toute la configuration DNS. Pour l’instant, ce transfert est autorisé uniquement pour `127.0.0.1`. Par contre, `DNSSEC` n’est pas activé, ce qui rend le système vulnérable à des attaques de `cache poisoning`. Même si ce risque est faible dans un contexte comme le nôtre, il ne peut pas être ignoré.
 
-### 2.6. Web (serveur interne)
+### 2.6. Web
 
-- Failles applicatives (pas d'authentification, pas de filtrage IP)
-- Pas de TLS ou certificat autosigné non valide
-- Aucun WAF ou outil de filtrage
-- Logs insuffisants ou non monitorés
+Le reverse proxy NGINX contrôle l’accès aux différents services, y compris l’interface `webmail`. Même si Let’s Encrypt est utilisé pour sécuriser les connexions HTTPS, certaines pages n'ont aucune authentification (ex: l’interface d’administration n’est protégée que par un simple fichier `.htpasswd`). En plus, aucun pare-feu "applicatif"(WAF) n’est déployé, ce qui rend le système sensible à d’éventuelles failles dans le code PHP ou dans la configuration NGINX elle-même.
 
 ---
 
@@ -121,8 +102,8 @@
 | Menace                | Probabilité | Impact | Risque | Contre-mesure                               |
 | --------------------- | ----------- | ------ | ------ | ------------------------------------------- |
 | AXFR sans restriction | Moyenne     | Moyen  | Moyen  | Autorisé uniquement depuis localhost        |
-| DNSSEC absent         | Élevée      | Moyen  | Élevé  | Pas activé (limites bind config par défaut) |
-| Tunneling DNS         | Faible      | Moyen  | Faible | Port 53 surveillé uniquement en usage local |
+| DNSSEC absent         | Élevée      | Moyen  | Élevé  | les réponses DNS sont surveillées via dig + dnssec pour éviter les incohérences |
+| Tunneling DNS         | Faible      | Moyen  | Faible | Aucun accès sortant direct autorisé depuis le conteneur DNS + l'usage de ufw sur le VPS bloque le trafic DNS en sortie non initié |
 | Spoofing DNS          | Moyenne     | Moyen  | Moyen  | BIND à jour + config minimaliste contrôlée  |
 
 ### 3.6 Web
@@ -136,31 +117,37 @@
 
 ---
 ## 4. Les Contre-mesures déployées : 
-- Le proxy inverse **NGINX** configuré pour l’ensemble des services web et de messagerie.
-- Le **chiffrement des communications** : certificats **TLS** générés via `Let’s Encrypt` pour le HTTP(S) et activation de **StartTLS** dans `Postfix`.
-- L'**authentification** et **intégrité du courrier** : mise en place et validation de **DKIM**, **SPF** et **DMARC** à l’aide de mail-tester et `MXToolbox`.
-- Le **filtrage antispam** : **SpamAssassin** activé et testé avec un message GTUBE (voir TP7).
-- La **protection contre les intrusions** : installation de `Fail2ban` sur le VPS, avec règles personnalisées pour les services **SSH** et **SMTP**.
-- La **politique de mots de passe** : exigences de complexité renforcées et expiration forcée dès la création.
-- Le **renforcement SSH** : port d’écoute modifié et authentification exclusivement par **clés publiques**.
+- **Le reverse-proxy** : Un reverse proxy NGINX est utilisé pour exposer les services Web (port 80/443) et l’interface webmail du conteneur `docker-mailserver`. Il redirige les requêtes qui entrent vers les bons conteneurs par des `réseaux Docker (DMZ)`. La configuration est présente ici [web/nginx](https://github.com/rayleiighh/Administration-systeme-et-reseaux-2/blob/main/web/nginx/nginx..conf).
+- Le **chiffrement des communications** : Tous les flux Web (HTTP/HTTPS) sont sécurisés par TLS avec Let’s Encrypt (certificats valides et renouvelables automatiquement). Côté mail, STARTTLS est activé pour sécuriser les connexions SMTP et IMAP (configuration `docker-mailserver` dans `mailserver.env` qui n'est pas importé sur github car c'est un `.env`).
+- **Validation des envois mail : DKIM / SPF / DMARC** : Ces trois outils d’authentification ont été configurés dans les DNS et validés via des sites de mail-testing comme `dkimvalidator.com` et `MXToolbox`, pour éviter tout risque de spam ou de rejet par les serveurs distants.
+- Le **filtrage antispam** : `SpamAssassin` est activé dans `docker-mailserver`. Nous l'avons testé avec un mail GTUBE envoyé à l’utilisateur local, qui déclenchait le filtrage (score antispam visible dans les en-têtes du mail).
+- La **protection contre les intrusions** : Le pare-feu Fail2ban est actif sur le VPS. Il surveille les journaux SSH (auth.log) et les logs SMTP via des règles personnalisées. Par exemple, plusieurs essais de connexion invalide déclenchent un bannissement temporaire.
+- La **politique de mots de passe** : Tous les comptes utilisateurs sont créés avec des mots de passe forts. Nous avons appliqué une expiration des mots de passe via `passwd -e`, qui force l’utilisateur à le changer au premier login.
+- Le **renforcement SSH** : L'accès SSH au VPS se fait par un port non standard (ex. 49499) pour assurer une sécurité en plus, avec authentification par clé publique. Le login par mot de passe est désactivé dans `sshd_config` pour être sur qu'une clé est nécessaire ce qui va limiter le risque d’attaque par force brute.
 
 ## 5. Risques résiduels et plan de gestion d’incident
 ### 5.1 Objectifs de restauration
-- **RPO (Recovery Point Objective)** : 24 heures — une sauvegarde quotidienne est jugée suffisante.
-- **RTO (Recovery Time Objective)** : 48 heures — les services ne sont pas critiques en temps réel, mais doivent être remis en ligne avant la démonstration.
+**RPO (Recovery Point Objective)** : 24 heures — Cette valeur a été choisie car les services de Woodytoys ne génèrent pas de données critiques en temps réel. Une sauvegarde quotidienne suffit à garantir que les éventuelles pertes de données (emails ou entrées en base) soient acceptables, sans impact majeur pour les utilisateurs internes.
+**RTO (Recovery Time Objective)** : 48 heures — Comme le service n'est pas à haute disponibilité (pas de clients externes actifs), un redémarrage sous 48h est suffisant. Ce délai permet aussi de prendre le temps d’identifier la cause de l’incident et d’assurer une restauration propre.
 
 ### 5.2 Détection des incidents
-- La **journalisation** : tous les logs centralisés dans /var/log, accessibles via SSH.
-- La **surveillance avancée** : possibilité d’activer auditd ou d’intégrer un outil de monitoring comme Netdata pour une détection en temps réel.
+- La **journalisation centralisée** : tous les logs des services (nginx, postfix, dovecot, docker) sont accessibles par SSH dans /var/log ou dans les conteneurs. Ca permet un suivi précis des activités et des tentatives d’accès.
+- La **surveillance avancée** : possibilité d’activer `auditd` ou d’intégrer un outil de monitoring comme `Netdata` pour une détection en temps réel.
+
+**Auditd** : outil qui permet de surveiller les appels système et les modifications critiques (ex : accès aux fichiers sensibles, exécution de commandes suspectes). Nous avons étudié sa documentation, mais ne l'avons pas encore déployé par manque de temps. Nous espérons avoir le temps de pouvoir nous y plonger.
+
+**Netdata** : outil de supervision en temps réel, facile à intégrer sur un VPS. Il offre des tableaux de bord sur la charge système, les connexions réseau et les processus. Ce type de solution est vraiment utile pour détecter un comportement bizarre/suspect (ex : pic de trafic, CPU anormalement élevé etc.).
 
 ### 5.3 Réaction en cas d’incident
-- L'**isolation** : arrêt immédiat du service affecté.
-- L'**analyse post-mortem** : examen des logs système, des captures réseau (pcap) et des journaux de conteneurs.
-- La **reconstruction** : redéploiement du service à partir du fichier Docker Compose.
+L'**isolation** : arrêt du ou des conteneurs impactés pour éviter une propagation ou une aggravation de l’incident (commande `docker stop` ou `docker-compose down`).
+
+L'**analyse post-mortem** : Consultation des logs `/var/log/` et des logs de conteneurs (`docker logs`) pour trouver la cause. On peut aussi faire une capture réseau avec `tcpdump` pour vérifier une attaque en cours. Pour finir on peut également vérifier les fichiers de configuration, image Docker, historique GitHub en cas de connexion suspect.
+
+La **redeploiement** : réutilisation des fichiers `docker-compose.yml` et `.env` sauvegardés pour relancer le service avec les bonnes configurations, après suppression ou audit de l’ancien conteneur.
 
 ### 5.4 Processus de récupération
-- Les **sauvegardes** : export régulier des volumes Docker (archives tar.gz stockées localement sur le VPS).
-- Le **redéploiement rapide** : capacité à restaurer l’intégralité de l’environnement en moins de 30 minutes.
+- Les **sauvegardes** : les volumes Docker qui ont les données critiques (base de données, mails, configurations nginx/postfix) sont archivés chaque jour sous forme de fichiers `.tar.gz`. Ces sauvegardes sont actuellement stockées sur le VPS lui-même, mais cette solution n'est pas optimale. En cas de panne disque ou problème système, elles seraient perdues. On peut par contre faire une sauvegarde distante avec `rsync` vers un serveur externe ou cloud qui pourrait être une bonne idée d'amélioration.
+- Le **redéploiement** : avec les fichiers de configuration et les sauvegardes, un redéploiement complet peut être effectué `en moins de 10-15 minutes` grâce à `docker-compose`, une fois que l’hôte est réinstallé.
 
 ## 6. Amélioration continue
 - Les **mises à jour régulières** : pull mensuel des images Docker et scan de vulnérabilités.
@@ -170,6 +157,8 @@
 
 Note sur l’utilisation de l’IA
 Pour la rédaction et la structuration des risques, nous avons sollicité ChatGPT ; toutefois, toutes les données techniques et les choix d’architecture sont issus de notre propre infrastructure.
+
+CORRECTION après 
 
 
 
