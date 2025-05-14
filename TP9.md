@@ -96,7 +96,7 @@ Analyse
 # 2. Mise en place d’un cache
 Nous avons ajouté un conteneur redis et modifié l’API pour utiliser une stratégie cache-aside.
 
-## 📦 Ajout de Redis
+## Ajout de Redis
 
 Un service `redis` a été ajouté pour stocker les réponses fréquentes via un **cache aside**.
 
