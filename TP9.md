@@ -82,12 +82,12 @@ Analyse
 
 ### Réponses aux questions :
 
-1. ✅ L’augmentation des réplicas améliore la répartition de charge, mais **ne règle pas toutes les limitations** :
+1. L’augmentation des réplicas améliore la répartition de charge, mais **ne règle pas toutes les limitations** :
    - Certains fichiers sont toujours trop lourds.
    - Le backend ne suit pas sous forte charge.
    - Le CDN devient nécessaire.
 
-2. ✅ Solutions complémentaires :
+2. Solutions complémentaires :
    - Mise en place de `healthcheck` pour redémarrer les conteneurs défectueux.
    - Ajout de `placement constraints` pour forcer la DB sur un nœud stable.
 
