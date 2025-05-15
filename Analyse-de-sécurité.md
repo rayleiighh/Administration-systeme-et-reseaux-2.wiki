@@ -11,6 +11,10 @@ Note après la correction de Madame Van den Schrieck : L'IA n'a plus été utili
 ## 0. Schéma réseau
 ![image](https://github.com/user-attachments/assets/47e978ff-7866-465c-b00f-a0935ab39732)
 
+
+Ce schéma montre un VPS qui utilise Docker pour héberger plusieurs services ( serveur DNS, mail, web, PHP et MariaDB ) . Chaque service tourne dans un conteneur séparé, ce qui permet une bonne isolation. Les conteneurs sont connectés à différents réseaux Docker : par exemple, le web et PHP sont dans un réseau DMZ, et MariaDB est isolée dans un réseau privé accessible uniquement par PHP. Le trafic venant d’Internet passe par un pare-feu, puis est redirigé vers le bon service via le Docker Engine. Cette organisation permet de sécuriser les services et assurer que les services peuvent communiquer entre eux quand c’est nécessaire.
+
+
 ---
 
 ## 1. Identifier les biens à protéger
